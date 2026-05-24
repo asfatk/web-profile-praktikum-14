@@ -55,7 +55,13 @@
             <div class="sidebar-heading">
                 Kelola Konten
             </div>
-
+ <li class="nav-item">
+                <a class="nav-link" blade
+   href="{{ route('users.index') }}">
+                    <i class="fas fa-fw fa-tags"></i>
+                    <span>Pengguna</span>
+                </a>
+            </li>
             <!-- Nav Item: Berita -->
             <li class="nav-item">
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseBerita"
@@ -67,15 +73,16 @@
                     data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Menu Berita:</h6>
-                        <a class="collapse-item" href="#">Semua Berita</a>
-                        <a class="collapse-item" href="#">Tambah Berita</a>
+                        <a class="collapse-item" href="{{ route('articles.index') }}">Semua Berita</a>
+                        <a class="collapse-item" href="{{ route('articles.create') }}">Tambah Berita</a>
                     </div>
                 </div>
             </li>
 
             <!-- Nav Item: Kategori -->
             <li class="nav-item">
-                <a class="nav-link" href="#">
+                <a class="nav-link" blade
+   href="{{ route('categories.index') }}">
                     <i class="fas fa-fw fa-tags"></i>
                     <span>Kategori</span>
                 </a>
