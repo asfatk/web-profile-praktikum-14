@@ -1,4 +1,3 @@
-```php
 @extends('admin.layouts.app')
 
 @section('content')
@@ -59,7 +58,10 @@
 
         @endif
 
-        <form action="{{ route('articles.store') }}" method="POST">
+        {{-- PENTING: enctype wajib untuk upload gambar --}}
+        <form action="{{ route('articles.store') }}"
+              method="POST"
+              enctype="multipart/form-data">
 
             @csrf
 
@@ -88,20 +90,14 @@
                             autofocus
                         >
 
-                        {{-- INFO MINIMAL KARAKTER --}}
                         <small class="text-muted">
-
                             Minimal 10 karakter 😎
-
                         </small>
 
-                        {{-- ERROR TITLE --}}
                         @error('title')
 
                         <div class="text-danger mt-2">
-
                             {{ $message }}
-
                         </div>
 
                         @enderror
@@ -130,9 +126,7 @@
                         >
 
                             <option value="">
-
                                 -- Pilih Kategori --
-
                             </option>
 
                             @foreach($categories as $category)
@@ -153,14 +147,95 @@
                         @error('category_id')
 
                         <div class="text-danger mt-2">
-
                             {{ $message }}
-
                         </div>
 
                         @enderror
 
                     </div>
+
+                </div>
+
+            </div>
+
+            {{-- UPLOAD GAMBAR --}}
+            <div class="form-group">
+
+                <label for="image"
+                       class="font-weight-bold text-dark">
+
+                    Gambar Sampul Berita
+
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control-file @error('image') is-invalid @enderror"
+                    id="image"
+                    name="image"
+                    required
+                >
+
+                <small class="text-muted">
+                    Format: JPG, PNG, JPEG, WEBP. Maksimal 2MB.
+                </small>
+
+                @error('image')
+
+                <div class="text-danger mt-2">
+                    {{ $message }}
+                </div>
+
+                @enderror
+
+            </div>
+
+            {{-- CHECKBOX TAG --}}
+            <div class="form-group">
+
+                <label class="font-weight-bold text-dark d-block">
+
+                    Pilih Tag / Label Berita
+
+                </label>
+
+                <div class="row px-3">
+
+                    @forelse($tags as $tag)
+
+                    <div class="custom-control custom-checkbox mr-4 mb-2">
+
+                        <input
+                            type="checkbox"
+                            class="custom-control-input"
+                            id="tag-{{ $tag->id }}"
+                            name="tags[]"
+                            value="{{ $tag->id }}"
+                            {{ is_array(old('tags')) && in_array($tag->id, old('tags')) ? 'checked' : '' }}
+                        >
+
+                        <label class="custom-control-label text-dark"
+                               for="tag-{{ $tag->id }}">
+
+                            {{ $tag->name }}
+
+                        </label>
+
+                    </div>
+
+                    @empty
+
+                    <span class="text-muted small">
+
+                        Belum ada tag tersedia.
+                        Silakan
+                        <a href="{{ route('tags.create') }}">
+                            buat tag baru
+                        </a>
+
+                    </span>
+
+                    @endforelse
 
                 </div>
 
@@ -188,9 +263,7 @@
                 @error('content')
 
                 <div class="text-danger mt-2">
-
                     {{ $message }}
-
                 </div>
 
                 @enderror
@@ -229,4 +302,3 @@
 </div>
 
 @endsection
-```
